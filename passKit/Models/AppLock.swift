@@ -4,9 +4,12 @@
 //
 
 import LocalAuthentication
+import os
 
 /// Locks the app and its extensions behind Face ID or Touch ID, falling back to the device passcode.
 public enum AppLock {
+    private static let logger = Logger(subsystem: Globals.bundleIdentifier, category: "AppLock")
+
     private static let legacyPasscodeKey = Globals.bundleIdentifier + "passcode"
 
     public static var isEnabled: Bool {
@@ -61,7 +64,10 @@ public enum AppLock {
     }
 
     public static func authenticate(reason: String, completion: @escaping (Bool) -> Void) {
-        LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { success, _ in
+        LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { success, error in
+            if let error {
+                logger.error("Authentication failed: \(error.localizedDescription, privacy: .public) (\((error as NSError).code, privacy: .public))")
+            }
             DispatchQueue.main.async {
                 completion(success)
             }

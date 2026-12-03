@@ -22,6 +22,7 @@
 		106EF5E0CC6BE07FC921C9C3 /* KeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69053C7DD8CE9E83A9000AC /* KeysView.swift */; };
 		D4795F1A575EE4DE3E8853A7 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72059CC8BF79ECB6E64451AA /* AboutView.swift */; };
 		219F1A7614266C9355CEAD8C /* AppLockViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC0F601AD00B6EBB26FAE9B /* AppLockViewController.swift */; };
+		219F1A7614266C9355CEAD8D /* AppLockViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC0F601AD00B6EBB26FAE9B /* AppLockViewController.swift */; };
 		E2CDD0F1F07C0B0D4D85DA31 /* AppLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F06C0E788FF37059F8B4BC /* AppLock.swift */; };
 		EA7518352D39105A27E5147E /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA63219CFBD6EE49C671897A /* SceneDelegate.swift */; };
 		8AD4CEA6B4D58292184B5613 /* RepositorySetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C80790B13DDE035EDB07B56 /* RepositorySetup.swift */; };
@@ -1359,6 +1360,7 @@
 				9A5D06F525A56F0E00FA59D4 /* PasswordTableViewCell.swift in Sources */,
 				9A8F9EBD259EA4C50027CE15 /* PasswordsTableDataSource.swift in Sources */,
 				9A8F9F4025A1A91F0027CE15 /* CredentialProvider.swift in Sources */,
+				219F1A7614266C9355CEAD8D /* AppLockViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

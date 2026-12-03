@@ -28,8 +28,10 @@ class CredentialProviderViewController: ASCredentialProviderViewController {
     /// Whether the list was asked for a verification code rather than a password.
     private var isOneTimeCodeRequest = false
 
-    /// An unlock waiting for the sheet to be on screen.
-    private var pendingUnlock: (() -> Void)?
+    /// Covers the sheet while the app lock is on, until the user authenticates.
+    private var lockScreen: UINavigationController?
+
+    private var afterUnlock: (() -> Void)?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -40,6 +42,9 @@ class CredentialProviderViewController: ASCredentialProviderViewController {
             target: self,
             action: #selector(cancel)
         )
+        if AppLock.isEnabled {
+            showLockScreen()
+        }
     }
 
     override func prepareCredentialList(for serviceIdentifiers: [ASCredentialServiceIdentifier]) {
@@ -122,35 +127,46 @@ class CredentialProviderViewController: ASCredentialProviderViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        let unlock = pendingUnlock
-        pendingUnlock = nil
-        unlock?()
+        (lockScreen?.viewControllers.first as? AppLockViewController)?.authenticateOnce()
     }
 
+    /// Runs `action` once the app lock is passed. Face ID can fail by itself while the sheet comes up,
+    /// so a failure leaves the lock screen up to try again rather than closing the sheet.
     private func unlock(then action: @escaping () -> Void) {
-        guard AppLock.isEnabled else {
+        loadViewIfNeeded()
+        guard lockScreen != nil else {
             action()
             return
         }
-        view.isHidden = true
-        // Face ID asked before the sheet is on screen fails right away, which would close it.
-        guard view.window != nil else {
-            pendingUnlock = { [weak self] in
-                self?.unlock(then: action)
-            }
-            return
-        }
-        AppLock.authenticate(reason: "UnlockPass".localize()) { [weak self] success in
-            guard let self else {
+        afterUnlock = action
+    }
+
+    private func showLockScreen() {
+        let lock = AppLockViewController()
+        lock.navigationItem.leftBarButtonItem = UIBarButtonItem(
+            barButtonSystemItem: .cancel,
+            target: self,
+            action: #selector(cancel)
+        )
+        lock.onUnlock = { [weak self] in
+            guard let self, let lockScreen else {
                 return
             }
-            guard success else {
-                extensionContext.cancelRequest(withError: NSError(domain: ASExtensionErrorDomain, code: ASExtensionError.userCanceled.rawValue))
-                return
-            }
-            view.isHidden = false
-            action()
+            lockScreen.willMove(toParent: nil)
+            lockScreen.view.removeFromSuperview()
+            lockScreen.removeFromParent()
+            self.lockScreen = nil
+            let action = afterUnlock
+            afterUnlock = nil
+            action?()
         }
+        let navigation = UINavigationController(rootViewController: lock)
+        addChild(navigation)
+        navigation.view.frame = view.bounds
+        navigation.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(navigation.view)
+        navigation.didMove(toParent: self)
+        lockScreen = navigation
     }
 
     private func exists(_ credentialIdentity: ASPasswordCredentialIdentity) -> Bool {
