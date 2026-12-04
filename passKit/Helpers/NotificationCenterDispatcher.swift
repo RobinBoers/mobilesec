@@ -14,10 +14,15 @@ public class NotificationCenterDispatcher: NSObject, UNUserNotificationCenterDel
     public func userNotificationCenter(_: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         if response.actionIdentifier == Globals.otpNotificationCopyAction {
             if let otp = response.notification.request.content.userInfo["otp"] as? String {
-                UIPasteboard.general.string = otp
+                Self.copy(otp: otp)
             }
         }
         completionHandler()
+    }
+
+    /// Like copying a password: to this device only, cleared after 45 seconds.
+    private static func copy(otp: String) {
+        UIPasteboard.general.setItems([[UTType.utf8PlainText.identifier: otp]], options: [.localOnly: true, .expirationDate: Date(timeIntervalSinceNow: 45)])
     }
 
     public static func showOTPNotification(password: Password) {
@@ -33,7 +38,7 @@ public class NotificationCenterDispatcher: NSObject, UNUserNotificationCenterDel
             content.title = "OTPForPassword".localize(password.name)
             if Defaults.autoCopyOTP {
                 content.body = "OTPHasBeenCopied".localize()
-                UIPasteboard.general.setItems([[UTType.utf8PlainText.identifier: otp]], options: [.localOnly: true, .expirationDate: Date(timeIntervalSinceNow: 45)])
+                Self.copy(otp: otp)
             } else {
                 content.body = otp
                 content.categoryIdentifier = Globals.otpNotificationCategory
