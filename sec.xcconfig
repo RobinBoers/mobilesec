@@ -1,0 +1,3 @@
+SEC_BUNDLE_ID = fr.slopware.sec
+SEC_BUNDLE_ID[config=Beta] = fr.slopware.sec.beta
+PRODUCT_BUNDLE_IDENTIFIER = $(SEC_BUNDLE_ID)

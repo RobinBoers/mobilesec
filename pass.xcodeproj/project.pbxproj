@@ -270,6 +270,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5EC0C0F1600000000000A001 /* sec.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = sec.xcconfig; sourceTree = "<group>"; };
 		079FD0FC340BE821F14BF5E8 /* PasswordListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordListViewController.swift; sourceTree = "<group>"; };
 		06D4E1642FC2782576473DF2 /* SSHKeyTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHKeyTest.swift; sourceTree = "<group>"; };
 		58414B115B1778C642E4DF3F /* GPGRecipientsTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPGRecipientsTest.swift; sourceTree = "<group>"; };
@@ -365,9 +366,6 @@
 		8A47166F2F5EF7A900C7A64D /* PersistenceControllerTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceControllerTest.swift; sourceTree = "<group>"; };
 		8A4756A22F6374B700131B6D /* PersistenceController+UnitTestHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PersistenceController+UnitTestHelpers.swift"; sourceTree = "<group>"; };
 		8AD8EBF22F5E268D007475AB /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures; sourceTree = "<group>"; };
-		9A1EF0B324C50DD80074FEAC /* passBeta.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = passBeta.entitlements; sourceTree = "<group>"; };
-		9A1EF0B424C50E780074FEAC /* passBetaAutoFillExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = passBetaAutoFillExtension.entitlements; sourceTree = "<group>"; };
-		9A1EF0B624C50FEA0074FEAC /* passBetaShortcuts.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = passBetaShortcuts.entitlements; sourceTree = "<group>"; };
 		9A55C184259E8C5600FA8FD9 /* PasswordsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordsViewController.swift; sourceTree = "<group>"; };
 		9A5865EF25AA944B006719C2 /* SearchPassword.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = SearchPassword.storyboard; sourceTree = "<group>"; };
 		9A5C6EEF2786C8710003F340 /* AlertPresenting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertPresenting.swift; sourceTree = "<group>"; };
@@ -574,7 +572,6 @@
 				30A69947240EED5E00B7D967 /* IntentHandler.swift */,
 				30A69968240EF52E00B7D967 /* SyncRepositoryIntentHandler.swift */,
 				304E212C241AD0EB0047FB51 /* passShortcuts.entitlements */,
-				9A1EF0B624C50FEA0074FEAC /* passBetaShortcuts.entitlements */,
 				30A69949240EED5E00B7D967 /* Info.plist */,
 			);
 			path = passShortcuts;
@@ -736,7 +733,6 @@
 				9A8F9EBB259EA4A80027CE15 /* Services */,
 				A239F5A921591E3700576CBF /* Controllers */,
 				A239F59E2158C08C00576CBF /* passAutoFillExtension.entitlements */,
-				9A1EF0B424C50E780074FEAC /* passBetaAutoFillExtension.entitlements */,
 				A239F59A2158C08C00576CBF /* MainInterface.storyboard */,
 				9A5865EF25AA944B006719C2 /* SearchPassword.storyboard */,
 				A239F59D2158C08C00576CBF /* Info.plist */,
@@ -902,6 +898,7 @@
 		DC917BCA1E2E8231000FDF54 = {
 			isa = PBXGroup;
 			children = (
+				5EC0C0F1600000000000A001 /* sec.xcconfig */,
 				DC917BD51E2E8231000FDF54 /* pass */,
 				A239F5972158C08C00576CBF /* passAutoFillExtension */,
 				A26075791EEC6F34005DB03E /* passKit */,
@@ -940,7 +937,6 @@
 				86AE4263E93C4DFD987439D4 /* Settings */,
 				6E54B008A4DE4B41BCC4EB04 /* Onboarding */,
 				A26700321EEC46C400176B8A /* pass.entitlements */,
-				9A1EF0B324C50DD80074FEAC /* passBeta.entitlements */,
 				DC917BDF1E2E8231000FDF54 /* LaunchScreen.storyboard */,
 				DC917BDA1E2E8231000FDF54 /* Main.storyboard */,
 				30C25DBF21F3599E00BB27BB /* InfoPlist.strings */,
@@ -1647,7 +1643,7 @@
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.slopware.sec.shortcuts;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEC_BUNDLE_ID).shortcuts";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -1682,7 +1678,7 @@
 				);
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.slopware.sec.shortcuts;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEC_BUNDLE_ID).shortcuts";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -1693,6 +1689,7 @@
 		};
 		9A1EF0AB24C4EB280074FEAC /* Beta */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5EC0C0F1600000000000A001 /* sec.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = NO;
@@ -1746,8 +1743,6 @@
 				LD_RUNPATH_SEARCH_PATHS = "";
 				MARKETING_VERSION = 0.19.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
-				OTHER_SWIFT_FLAGS = "-D BETA";
-				PRODUCT_BUNDLE_IDENTIFIER = fr.slopware.sec.beta;
 				PRODUCT_NAME = "Pass Beta";
 				SDKROOT = iphoneos;
 				STRIP_INSTALLED_PRODUCT = NO;
@@ -1764,7 +1759,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconBeta;
-				CODE_SIGN_ENTITLEMENTS = pass/passBeta.entitlements;
+				CODE_SIGN_ENTITLEMENTS = pass/pass.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
@@ -1891,7 +1886,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = passAutoFillExtension/passBetaAutoFillExtension.entitlements;
+				CODE_SIGN_ENTITLEMENTS = passAutoFillExtension/passAutoFillExtension.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(CURRENT_PROJECT_VERSION)";
@@ -1910,7 +1905,7 @@
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "$(inherited)";
-				PRODUCT_BUNDLE_IDENTIFIER = "fr.slopware.sec.beta.auto-fill-credential-extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEC_BUNDLE_ID).auto-fill-credential-extension";
 				PRODUCT_NAME = passAutoFillExtension;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -1928,7 +1923,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CODE_SIGN_ENTITLEMENTS = passShortcuts/passBetaShortcuts.entitlements;
+				CODE_SIGN_ENTITLEMENTS = passShortcuts/passShortcuts.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
@@ -1947,7 +1942,7 @@
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "$(inherited)";
-				PRODUCT_BUNDLE_IDENTIFIER = fr.slopware.sec.beta.shortcuts;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEC_BUNDLE_ID).shortcuts";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -1983,7 +1978,7 @@
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "fr.slopware.sec.auto-fill-credential-extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEC_BUNDLE_ID).auto-fill-credential-extension";
 				PRODUCT_NAME = passAutoFillExtension;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -2019,7 +2014,7 @@
 				);
 				MARKETING_VERSION = "$(MARKETING_VERSION)";
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "fr.slopware.sec.auto-fill-credential-extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SEC_BUNDLE_ID).auto-fill-credential-extension";
 				PRODUCT_NAME = passAutoFillExtension;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
@@ -2204,6 +2199,7 @@
 		};
 		DC917BE31E2E8231000FDF54 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5EC0C0F1600000000000A001 /* sec.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = NO;
@@ -2264,7 +2260,6 @@
 				MARKETING_VERSION = 0.19.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.slopware.sec;
 				PRODUCT_NAME = Pass;
 				SDKROOT = iphoneos;
 				STRIP_INSTALLED_PRODUCT = NO;
@@ -2278,6 +2273,7 @@
 		};
 		DC917BE41E2E8231000FDF54 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5EC0C0F1600000000000A001 /* sec.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = NO;
@@ -2331,7 +2327,6 @@
 				LD_RUNPATH_SEARCH_PATHS = "";
 				MARKETING_VERSION = 0.19.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.slopware.sec;
 				PRODUCT_NAME = Pass;
 				SDKROOT = iphoneos;
 				STRIP_INSTALLED_PRODUCT = NO;

@@ -10,13 +10,7 @@ import Foundation
 import UIKit
 
 public final class Globals {
-    public static let bundleIdentifier: String = {
-        #if BETA
-            return "fr.slopware.sec.beta"
-        #else
-            return "fr.slopware.sec"
-        #endif
-    }()
+    public static let bundleIdentifier = Bundle(for: Globals.self).object(forInfoDictionaryKey: "SecBundleIdentifier") as! String
 
     public static let groupIdentifier = "group." + bundleIdentifier
     public static let passKitBundleIdentifier = bundleIdentifier + ".passKit"
