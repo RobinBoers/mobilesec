@@ -24,12 +24,26 @@ class PasswordEditorTableViewController: UITableViewController {
     var template: Entry?
 
     /// The folder the entry is in, shown in front of its name but not part of what is typed.
-    var folder = ""
+    var folder = "" {
+        didSet {
+            applyDefaults()
+        }
+    }
+
     var name = "" {
         didSet {
+            applyDefaults()
             updateSaveButton()
         }
     }
+
+    /// A field's proto default, kept in step with the fields. It follows the entry's path until its value is edited.
+    private struct Derived {
+        let proto: ProtoDefault
+        var isFollowing = true
+    }
+
+    private var derived: [Derived?] = []
 
     private var fields: [Field] = [] {
         didSet {
@@ -98,6 +112,8 @@ class PasswordEditorTableViewController: UITableViewController {
                     }
                     return Field(key: field.key, value: Defaults.passwordGenerator.generate(), isSecret: true)
                 }
+                derived = template.fields.map { ProtoDefault($0.value).map { Derived(proto: $0) } }
+                applyDefaults()
                 body = template.body
                 hasBody = template.isBodyPrimary || !body.isEmpty
             }
@@ -111,6 +127,7 @@ class PasswordEditorTableViewController: UITableViewController {
             name = path
         }
         fields = password.entry.fields
+        derived = fields.map { _ in nil }
         body = password.entry.body
         hasBody = !body.isEmpty
     }
@@ -150,10 +167,13 @@ class PasswordEditorTableViewController: UITableViewController {
             return cell
         case .fields:
             let cell = tableView.dequeueReusableCell(withIdentifier: "fieldCell", for: indexPath) as! FieldTableViewCell
-            cell.set(field: fields[indexPath.row], allowsSecret: Defaults.storeFormat == .sec)
+            cell.set(field: fields[indexPath.row], allowsSecret: Defaults.storeFormat == .sec, choices: choices(at: indexPath.row))
             cell.onChange = { [weak self, weak cell] field in
                 guard let self, let cell, let row = tableView.indexPath(for: cell)?.row else {
                     return
+                }
+                if field.value != fields[row].value {
+                    derived[row]?.isFollowing = false
                 }
                 fields[row] = field
             }
@@ -219,6 +239,7 @@ class PasswordEditorTableViewController: UITableViewController {
 
     override func tableView(_: UITableView, moveRowAt source: IndexPath, to destination: IndexPath) {
         fields.insert(fields.remove(at: source.row), at: destination.row)
+        derived.insert(derived.remove(at: source.row), at: destination.row)
     }
 
     /// Fields only move among themselves.
@@ -237,6 +258,7 @@ class PasswordEditorTableViewController: UITableViewController {
         let actionsBefore = actions
         let actionsSectionBefore = sections.firstIndex(of: .actions)
         fields.remove(at: indexPath.row)
+        derived.remove(at: indexPath.row)
         tableView.performBatchUpdates {
             if fields.isEmpty {
                 tableView.deleteSections([indexPath.section], with: .automatic)
@@ -290,6 +312,7 @@ class PasswordEditorTableViewController: UITableViewController {
         let actionsSectionBefore = sections.firstIndex(of: .actions)
         let isFirst = fields.isEmpty
         fields.append(field)
+        derived.append(nil)
         guard let section = sections.firstIndex(of: .fields) else {
             return
         }
@@ -307,6 +330,23 @@ class PasswordEditorTableViewController: UITableViewController {
             cell?.keyTextField.becomeFirstResponder()
         } else if field.value.isEmpty {
             cell?.valueTextField.becomeFirstResponder()
+        }
+    }
+
+    private func choices(at row: Int) -> [String] {
+        derived[row]?.proto.choices(for: namePath) ?? []
+    }
+
+    private func applyDefaults() {
+        let section = sections.firstIndex(of: .fields)
+        for (row, derived) in derived.enumerated() {
+            guard let derived, derived.isFollowing else {
+                continue
+            }
+            fields[row].value = derived.proto.value(for: namePath)
+            if let section, isViewLoaded, let cell = tableView.cellForRow(at: IndexPath(row: row, section: section)) as? FieldTableViewCell {
+                cell.set(field: fields[row], allowsSecret: Defaults.storeFormat == .sec, choices: choices(at: row))
+            }
         }
     }
 

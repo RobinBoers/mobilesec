@@ -137,4 +137,26 @@ final class EntryTest: XCTestCase {
         let entry = try? Entry(parsing: "secret\nproto: ssh\nkey material\n", format: .pass)
         XCTAssertEqual(entry?.primary, "secret")
     }
+
+    func testProtoDefaultSegments() {
+        let path = "www/kagi.com/me@example.com"
+        XCTAssertEqual(ProtoDefault("{-1}")?.value(for: path), "me@example.com")
+        XCTAssertEqual(ProtoDefault("https://{-2}")?.value(for: path), "https://kagi.com")
+        XCTAssertEqual(ProtoDefault("{0}")?.value(for: path), "www")
+        XCTAssertEqual(ProtoDefault("{3}{-4}x")?.value(for: path), "x")
+        XCTAssertEqual(ProtoDefault("{-1}")?.value(for: "www/kagi.com/"), "")
+    }
+
+    func testProtoDefaultChoices() {
+        XCTAssertEqual(ProtoDefault("wpa2|wpa3")?.choices(for: "wifi/home"), ["wpa2", "wpa3"])
+        XCTAssertEqual(ProtoDefault("wpa2|wpa3")?.value(for: "wifi/home"), "wpa2")
+        XCTAssertEqual(ProtoDefault("{-1}|guest")?.choices(for: "wifi/home"), ["home", "guest"])
+        XCTAssertEqual(ProtoDefault("{-1}")?.choices(for: "wifi/home"), [])
+    }
+
+    func testPlainValueIsNoProtoDefault() {
+        XCTAssertNil(ProtoDefault(""))
+        XCTAssertNil(ProtoDefault("{name}"))
+        XCTAssertNil(ProtoDefault("https://example.com"))
+    }
 }

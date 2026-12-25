@@ -10,6 +10,8 @@ class FieldTableViewCell: UITableViewCell, UITextFieldDelegate {
     let keyTextField = UITextField()
     let valueTextField = UITextField()
     private let secretButton = UIButton(type: .system)
+    /// Stands in for the value when a proto offers a choice of them.
+    private let choiceButton = UIButton(configuration: .plain())
     private var allowsSecret = true
 
     var onChange: ((Field) -> Void)?
@@ -42,6 +44,18 @@ class FieldTableViewCell: UITableViewCell, UITextFieldDelegate {
         valueTextField.addTarget(self, action: #selector(valueChanged), for: .editingChanged)
         valueTextField.delegate = self
 
+        choiceButton.configuration?.contentInsets = .zero
+        choiceButton.configuration?.indicator = .popup
+        choiceButton.configuration?.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+            var attributes = attributes
+            attributes.font = .preferredFont(forTextStyle: .body)
+            return attributes
+        }
+        choiceButton.contentHorizontalAlignment = .leading
+        choiceButton.showsMenuAsPrimaryAction = true
+        choiceButton.changesSelectionAsPrimaryAction = true
+        choiceButton.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+
         secretButton.addTarget(self, action: #selector(toggleSecret), for: .touchUpInside)
         secretButton.setContentHuggingPriority(.required, for: .horizontal)
 
@@ -49,7 +63,7 @@ class FieldTableViewCell: UITableViewCell, UITextFieldDelegate {
         valueTextField.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         secretButton.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-        let stack = UIStackView(arrangedSubviews: [keyTextField, valueTextField, secretButton])
+        let stack = UIStackView(arrangedSubviews: [keyTextField, valueTextField, choiceButton, secretButton])
         stack.spacing = 12
         stack.alignment = .center
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -73,11 +87,18 @@ class FieldTableViewCell: UITableViewCell, UITextFieldDelegate {
     }
 
     /// Only some store formats can mark a field as secret.
-    func set(field: Field, allowsSecret: Bool = true) {
+    func set(field: Field, allowsSecret: Bool = true, choices: [String] = []) {
         self.allowsSecret = allowsSecret
         self.field = field
         keyTextField.text = field.key
         valueTextField.text = field.value
+        valueTextField.isHidden = !choices.isEmpty
+        choiceButton.isHidden = choices.isEmpty
+        choiceButton.menu = choices.isEmpty ? nil : UIMenu(options: .singleSelection, children: choices.map { choice in
+            UIAction(title: choice, state: choice == field.value ? .on : .off) { [weak self] _ in
+                self?.choose(choice)
+            }
+        })
     }
 
     private func render() {
@@ -97,6 +118,11 @@ class FieldTableViewCell: UITableViewCell, UITextFieldDelegate {
     @objc
     private func valueChanged() {
         field.value = valueTextField.text ?? ""
+        onChange?(field)
+    }
+
+    private func choose(_ value: String) {
+        field.value = value
         onChange?(field)
     }
 
