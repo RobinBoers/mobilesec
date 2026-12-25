@@ -12,9 +12,9 @@ import UIKit
 public final class Globals {
     public static let bundleIdentifier: String = {
         #if BETA
-            return "fr.ilysm.sec.beta"
+            return "fr.slopware.sec.beta"
         #else
-            return "fr.ilysm.sec"
+            return "fr.slopware.sec"
         #endif
     }()
 

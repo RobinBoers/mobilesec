@@ -4,11 +4,11 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.fr.ilysm.sec</string>
+		<string>group.fr.slopware.sec</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)group.fr.ilysm.sec</string>
+		<string>$(AppIdentifierPrefix)group.fr.slopware.sec</string>
 	</array>
 </dict>
 </plist>
